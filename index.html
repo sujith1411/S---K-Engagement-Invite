@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sathya Prakash S & Keerthana J | Engagement Invitation</title>
+  <meta property="og:title" content="Sathya Prakash S & Keerthana J — Engagement Invitation" />
+  <meta property="og:description" content="We joyfully invite you to celebrate our Engagement Ceremony on Monday, December 14, 2026 from 6:00 PM to 9:00 PM at VV Mahal, Oddanchatram." />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-mocha: #57361e;
+      --card-surface: rgba(255, 250, 242, 0.9);
+      --card-soft: rgba(248, 238, 224, 0.95);
+      --accent-gold: #c99a38;
+      --gold-light: #f2d488;
+      --accent-brown: #5b2e16;
+      --text-main: #2e190e;
+      --text-muted: #664937;
+      --btn-grad: linear-gradient(135deg, #e5ba54 0%, #b4811c 100%);
+      --btn-text: #271506;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--bg-mocha);
+      color: var(--text-main);
+      overflow-x: hidden;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    /* ================= EXACT BACKGROUND IMAGE LAYER ================= */
+    .bg-photo-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-color: var(--bg-mocha);
+    }
+
+    .bg-photo-layer img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center bottom;
+      display: block;
+    }
+
+    /* ================= ENVELOPE COVER OVERLAY ================= */
+    #envelope-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: rgba(44, 24, 12, 0.92);
+      color: #fff;
+      text-align: center;
+      padding: 24px;
+      transition: transform 1.05s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.85s ease;
+    }
+
+    #envelope-overlay.opened {
+      transform: translateY(-100%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .envelope-frame {
+      border: 1.5px solid var(--gold-light);
+      border-radius: 20px;
+      padding: 36px 24px;
+      max-width: 430px;
+      width: 100%;
+      background: rgba(68, 38, 20, 0.75);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.55);
+    }
+
+    .invite-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.25rem;
+      color: var(--gold-light);
+      margin-bottom: 6px;
+    }
+
+    .cover-names {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.85rem;
+      line-height: 1.18;
+      color: #fff8ea;
+      margin: 8px 0;
+    }
+
+    .cover-amp {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.65rem;
+      color: var(--gold-light);
+      display: block;
+      margin: 2px 0;
+    }
+
+    .cover-date {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.18rem;
+      letter-spacing: 1px;
+      color: #f6e7c8;
+      margin-top: 10px;
+      margin-bottom: 24px;
+    }
+
+    .open-btn {
+      background: var(--btn-grad);
+      color: var(--btn-text);
+      border: none;
+      padding: 13px 32px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      transition: transform 0.25s ease;
+    }
+
+    .open-btn:hover {
+      transform: scale(1.04);
+    }
+
+    /* ================= FLOATING MUSIC BUTTON ================= */
+    #music-toggle {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 900;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--accent-brown);
+      color: var(--gold-light);
+      border: 1.5px solid var(--accent-gold);
+      font-size: 1.2rem;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease;
+    }
+
+    #music-toggle.spinning {
+      animation: spinDisc 6s linear infinite;
+    }
+
+    @keyframes spinDisc {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* ================= FLOATING PETALS ================= */
+    .petals-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+      overflow: hidden;
+    }
+
+    .petal {
+      position: absolute;
+      top: -20px;
+      width: 11px;
+      height: 11px;
+      background: radial-gradient(circle, #f7d9be 20%, var(--accent-gold) 100%);
+      border-radius: 15px 0 15px 0;
+      opacity: 0.65;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-10vh) rotate(0deg); opacity: 0.8; }
+      100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* ================= MAIN INVITATION CONTENT ================= */
+    .container {
+      position: relative;
+      z-index: 10;
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 28px 18px 90px;
+    }
+
+    .card {
+      background: var(--card-surface);
+      backdrop-filter: blur(5px);
+      border: 1.5px solid var(--accent-gold);
+      border-radius: 20px;
+      padding: 30px 22px;
+      text-align: center;
+      box-shadow: 0 14px 36px rgba(32, 16, 6, 0.35);
+      margin-bottom: 20px;
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .blessing {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.1rem;
+      color: var(--accent-brown);
+      margin-bottom: 10px;
+    }
+
+    .divider {
+      height: 1px;
+      width: 130px;
+      background: linear-gradient(to right, transparent, var(--accent-gold), transparent);
+      margin: 14px auto;
+    }
+
+    .main-names {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.85rem;
+      color: var(--accent-brown);
+      line-height: 1.2;
+      margin: 10px 0;
+    }
+
+    .parents-text {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+      margin-top: 8px;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--accent-brown);
+      margin-bottom: 6px;
+    }
+
+    /* ================= COUNTDOWN ================= */
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .time-box {
+      background: var(--card-soft);
+      border: 1px solid var(--accent-gold);
+      border-radius: 12px;
+      padding: 12px 6px;
+    }
+
+    .time-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--accent-brown);
+      display: block;
+    }
+
+    .time-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+    }
+
+    /* ================= EVENTS & VENUE ================= */
+    .event-item {
+      background: var(--card-soft);
+      border-left: 4px solid var(--accent-gold);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-top: 14px;
+      text-align: left;
+    }
+
+    .event-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--accent-brown);
+    }
+
+    .event-detail {
+      font-size: 0.88rem;
+      color: var(--text-main);
+      margin-top: 6px;
+      line-height: 1.55;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      padding: 13px 20px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .action-btn:hover {
+      transform: translateY(-2px);
+      opacity: 0.95;
+    }
+
+    .btn-map {
+      background: var(--btn-grad);
+      color: var(--btn-text);
+      box-shadow: 0 6px 18px rgba(180, 129, 28, 0.28);
+    }
+
+    .btn-cal {
+      background: #fffdf8;
+      color: var(--accent-brown);
+      border: 1.5px solid var(--accent-gold);
+    }
+
+    .footer-note {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.22rem;
+      color: #fff6e2;
+      text-align: center;
+      margin-top: 10px;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.75);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- EXACT BACKGROUND IMAGE -->
+  <div class="bg-photo-layer" aria-hidden="true">
+    <img src="bg-proposal.png" alt="" />
+  </div>
+
+  <!-- BACKGROUND AUDIO (Muzhumathi BGM) -->
+  <audio id="bg-music" loop preload="auto">
+    <source src="music.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- FLOATING MUTE / UNMUTE BUTTON -->
+  <button id="music-toggle" onclick="toggleMusic()" aria-label="Toggle Background Music">
+    🎵
+  </button>
+
+  <!-- 1. ANIMATED ENVELOPE COVER -->
+  <div id="envelope-overlay">
+    <div class="envelope-frame">
+      <p class="invite-sub">Engagement Ceremony</p>
+      <h1 class="cover-names">
+        Sathya Prakash S
+        <span class="cover-amp">&</span>
+        Keerthana J
+      </h1>
+      <p class="cover-date">December 14, 2026 • 6:00 PM – 9:00 PM</p>
+      <button class="open-btn" onclick="openInvitation()">Open Invitation</button>
+    </div>
+  </div>
+
+  <!-- FLOATING PETALS CONTAINER -->
+  <div class="petals-container" id="petals"></div>
+
+  <!-- 2. MAIN INVITATION BODY -->
+  <main class="container">
+
+    <!-- Couple Header Card -->
+    <section class="card">
+      <p class="blessing">With the blessings of the Almighty & our beloved families</p>
+      <div class="divider"></div>
+      <h2 class="main-names">Sathya Prakash S & Keerthana J</h2>
+      <div class="divider"></div>
+      <p class="parents-text">
+        We joyfully invite you and your family to grace our Engagement Ceremony and share in our happiness as we begin this special journey together.
+      </p>
+    </section>
+
+    <!-- Countdown Card -->
+    <section class="card">
+      <h3 class="section-title">Counting Down to the Celebration</h3>
+      <p class="parents-text">Monday, December 14, 2026 • 6:00 PM</p>
+      <div class="countdown-grid">
+        <div class="time-box">
+          <span class="time-num" id="days">00</span>
+          <span class="time-label">Days</span>
+        </div>
+        <div class="time-box">
+          <span class="time-num" id="hours">00</span>
+          <span class="time-label">Hours</span>
+        </div>
+        <div class="time-box">
+          <span class="time-num" id="minutes">00</span>
+          <span class="time-label">Mins</span>
+        </div>
+        <div class="time-box">
+          <span class="time-num" id="seconds">00</span>
+          <span class="time-label">Secs</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ceremony & Venue Card -->
+    <section class="card">
+      <h3 class="section-title">Ceremony & Venue</h3>
+      <div class="divider"></div>
+
+      <div class="event-item">
+        <div class="event-name">Engagement Ceremony</div>
+        <div class="event-detail">
+          <strong>Date:</strong> Monday, December 14, 2026<br>
+          <strong>Time:</strong> 6:00 PM – 9:00 PM
+        </div>
+      </div>
+
+      <div class="event-item">
+        <div class="event-name">Venue</div>
+        <div class="event-detail">
+          <strong>VV Mahal</strong><br>
+          Oddanchatram, Dindigul District, Tamil Nadu
+        </div>
+      </div>
+
+      <!-- Google Maps & Calendar Buttons -->
+      <div class="btn-group">
+        <a class="action-btn btn-map"
+           href="https://www.google.com/maps/search/?api=1&query=VV+Mahal+Oddanchatram"
+           target="_blank"
+           rel="noopener noreferrer">
+          📍 View VV Mahal on Google Maps
+        </a>
+
+        <a class="action-btn btn-cal"
+           href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Sathya+Prakash+S+%26+Keerthana+J+Engagement+Ceremony&dates=20261214T123000Z/20261214T153000Z&details=We+joyfully+invite+you+to+celebrate+our+Engagement+Ceremony!&location=VV+Mahal,+Oddanchatram,+Tamil+Nadu"
+           target="_blank"
+           rel="noopener noreferrer">
+          📅 Save Date in Google Calendar
+        </a>
+      </div>
+    </section>
+
+    <p class="footer-note">We look forward to celebrating with you!</p>
+  </main>
+
+  <script>
+    const bgMusic = document.getElementById('bg-music');
+    const musicToggle = document.getElementById('music-toggle');
+    let isPlaying = false;
+
+    function openInvitation() {
+      document.getElementById('envelope-overlay').classList.add('opened');
+
+      musicToggle.style.display = 'flex';
+      bgMusic.volume = 0.7;
+      bgMusic.play().then(() => {
+        isPlaying = true;
+        musicToggle.classList.add('spinning');
+        musicToggle.innerText = '🎵';
+      }).catch(() => {
+        isPlaying = false;
+        musicToggle.innerText = '🔇';
+      });
+
+      const cards = document.querySelectorAll('.card');
+      cards.forEach((card, index) => {
+        setTimeout(() => {
+          card.classList.add('visible');
+        }, 300 + index * 250);
+      });
+      createPetals();
+    }
+
+    function toggleMusic() {
+      if (isPlaying) {
+        bgMusic.pause();
+        isPlaying = false;
+        musicToggle.classList.remove('spinning');
+        musicToggle.innerText = '🔇';
+      } else {
+        bgMusic.play();
+        isPlaying = true;
+        musicToggle.classList.add('spinning');
+        musicToggle.innerText = '🎵';
+      }
+    }
+
+    function createPetals() {
+      const container = document.getElementById('petals');
+      for (let i = 0; i < 18; i++) {
+        const petal = document.createElement('div');
+        petal.classList.add('petal');
+        petal.style.left = Math.random() * 100 + 'vw';
+        petal.style.animationDuration = (Math.random() * 5 + 6) + 's';
+        petal.style.animationDelay = (Math.random() * 5) + 's';
+        container.appendChild(petal);
+      }
+    }
+
+    const engagementDate = new Date("December 14, 2026 18:00:00").getTime();
+
+    setInterval(() => {
+      const now = new Date().getTime();
+      const distance = engagementDate - now;
+
+      if (distance < 0) return;
+
+      document.getElementById("days").innerText = String(Math.floor(distance / (1000 * 60 * 60 * 24))).padStart(2, '0');
+      document.getElementById("hours").innerText = String(Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60))).padStart(2, '0');
+      document.getElementById("minutes").innerText = String(Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60))).padStart(2, '0');
+      document.getElementById("seconds").innerText = String(Math.floor((distance % (1000 * 60)) / 1000)).padStart(2, '0');
+    }, 1000);
+  </script>
+</body>
+</html>
